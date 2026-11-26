@@ -12,7 +12,7 @@ import os
 import re
 
 BASE = "https://neuragrowtech.com"
-VER = "1"
+VER = "2"
 
 PAGES = [  # (file sorgente, percorso pubblico, voce di menu)
     ("home", "/", None),
@@ -28,7 +28,7 @@ HEAD = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
-<script data-cfasync="false">(function(){{var t;try{{t=localStorage.getItem("ngt-theme")}}catch(e){{}}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;}})();</script>
+<script data-cfasync="false">(function(){{var t;try{{t=localStorage.getItem("ngt-theme")}}catch(e){{}}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");}})();</script>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 {alts}
@@ -52,11 +52,11 @@ HEAD = """<!doctype html>
   <nav aria-label="Principale"><ul>{menu}</ul></nav>
   <div class="r">
     <button class="tt" id="tt" type="button" aria-label="Tema chiaro o scuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
-    <span class="lang"><a href="/" aria-current="page" lang="it">IT</a> · <a href="/en/" lang="en" hreflang="en">EN</a> · <a href="/es/" lang="es" hreflang="es">ES</a></span>
+    <span class="lang"><a href="{path}" aria-current="page" lang="it">IT</a> · <a href="/en/" lang="en" hreflang="en">EN</a> · <a href="/es/" lang="es" hreflang="es">ES</a></span>
     <button class="mb" id="mb" type="button" aria-label="Menu" aria-controls="mnav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </div></header>
-<nav class="mnav" id="mnav" aria-label="Menu">{mmenu}<div class="lang2"><a href="/" lang="it">IT</a><a href="/en/" lang="en">EN</a><a href="/es/" lang="es">ES</a></div></nav>
+<nav class="mnav" id="mnav" aria-label="Menu">{mmenu}<div class="lang2"><a href="{path}" lang="it">IT</a><a href="/en/" lang="en">EN</a><a href="/es/" lang="es">ES</a></div></nav>
 <main id="main">
 """
 
@@ -94,7 +94,7 @@ def build(root):
                              [("it", "/"), ("en", "/en/"), ("es", "/es/"), ("x-default", "/")])
         html = HEAD.format(title=title, desc=meta(src, "description"), url=BASE + path, alts=alts, base=BASE, ver=VER,
                            bodycls="photo" if meta(src, "photo") else "", splash=SPLASH if meta(src, "splash") else "",
-                           menu=menu, mmenu=mmenu) + body.strip() + "\n" + FOOT.format(ver=VER)
+                           menu=menu, mmenu=mmenu, path=path) + body.strip() + "\n" + FOOT.format(ver=VER)
         dest = os.path.join(root, path.strip("/"), "index.html")
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         open(dest, "w", encoding="utf-8").write(html)

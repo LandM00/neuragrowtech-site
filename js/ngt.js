@@ -14,9 +14,13 @@
 
   // menu su telefono
   var mb = document.getElementById('mb'), mnav = document.getElementById('mnav');
-  if (mb && mnav) mb.addEventListener('click', function () {
-    var o = mnav.classList.toggle('open'); mb.setAttribute('aria-expanded', o ? 'true' : 'false');
-  });
+  function setMenu(o) { if (!mnav) return; mnav.classList.toggle('open', o); if (mb) mb.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  if (mb && mnav) {
+    mb.addEventListener('click', function () { setMenu(!mnav.classList.contains('open')); });
+    mnav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 900) setMenu(false); });
+  }
 
   // menu pieno dopo lo scorrimento, leggero zoom della foto d'apertura
   var nav = document.getElementById('nav'), hero = document.querySelector('.hero'), ticking = false;
