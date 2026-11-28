@@ -95,8 +95,11 @@
           GROUPS.map(function (g) { return '<div class="g">' + g[0] + '</div>' + g[1].map(function (k) { var bad = d.bad.indexOf(k) > -1;
             return '<div class="' + (bad ? 'hi' : '') + '"><span>' + k + '</span><b>' + d.v[k] + '</b>' + spark(bad ? (m === 'C' ? UP : DN) : FLAT) + '</div>'; }).join(''); }).join('') + '</div></div>';
       } else if (step === 1) {
-        h = '<div><div class="ph"></div><svg class="seg" viewBox="0 0 700 600" preserveAspectRatio="none" aria-hidden="true"><path d="M200 90 C270 30 420 20 500 70 C600 100 650 190 620 270 C660 330 630 440 540 470 C500 530 330 545 270 490 C170 490 110 400 140 320 C90 260 110 140 200 90Z"/></svg>' +
-          '<span class="tag2" style="left:46%;top:9%">Basilico · 94%</span><span class="tag2 b" style="left:46%;top:16%">Stadio vegetativo avanzato</span></div>';
+        // maschera ricavata dalla foto (contorno reale della pianta); etichette di esempio
+        h = '<div><div class="ph"></div><div class="mask"></div><div class="scanl"></div>' +
+          '<svg class="bb" viewBox="0 0 700 875" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="42" y="4" width="541" height="687" rx="4"/>' +
+          '<g class="lbl"><rect x="60" y="236" width="180" height="30" rx="3"/><text x="70" y="257">basilico · 94%</text></g>' +
+          '<g class="lbl l2"><rect x="60" y="270" width="296" height="30" rx="3"/><text x="70" y="291">stadio vegetativo avanzato</text></g></svg></div>';
       } else if (step === 2) {
         h = '<div class="ch"><h4>DECISIONE · NEX</h4><div class="big">' + d.t + '</div><div class="allv">' +
           Object.keys(d.v).map(function (k) { return '<div class="' + (d.bad.indexOf(k) > -1 ? 'bad' : 'ok') + '">' + k + '<b>' + d.v[k] + '</b></div>'; }).join('') + '</div>' +
