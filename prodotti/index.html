@@ -19,7 +19,7 @@
 <link rel="icon" href="/img/logo/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
 <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/ngt.css?v=2">
+<link rel="stylesheet" href="/css/ngt.css?v=3">
 </head>
 <body class="">
 <a class="skip" href="#main">Vai al contenuto</a>
@@ -41,7 +41,12 @@
 </div></header>
 
 <section class="wrap"><article class="soul rv">
-  <div class="ph" style="background-image:url(/img/pilota/cam.jpg);background-position:center 25%;min-height:460px"><span class="note">NEX nel pilota in serra commerciale</span></div>
+  <div class="ph nx" id="nx">
+    <canvas id="nex3d" aria-label="Modello 3D illustrativo di NEX, trascina per ruotarlo" role="img"></canvas>
+    <div class="nxphoto" role="img" aria-label="NEX installato nel pilota in serra commerciale"></div>
+    <div class="nxtabs"><button type="button" data-v="3d" aria-pressed="true">3D illustrativo</button><button type="button" data-v="foto" aria-pressed="false">Foto reale</button></div>
+    <span class="note">rendering illustrativo · trascina per ruotare</span>
+  </div>
   <div class="tx"><span class="eyebrow">Prodotto principale</span><h2 style="font-size:3rem">NEX</h2>
     <p>Piattaforma hardware e software per la gestione autonoma delle colture in serra, fuori suolo e vertical farm. Riconosce specie e stadio di crescita e regola da sola nutrizione, irrigazione e clima, in tempo reale.</p>
     <div class="badges"><span class="bd">TRL 6</span><span class="bd">Domanda di brevetto UIBM</span><span class="bd">Retrofit</span></div>
@@ -121,6 +126,7 @@
   <span>© 2026 Neura GrowTech · Progetto imprenditoriale in fase di costituzione, nato dalla ricerca del DISTAL, Università di Bologna</span>
   <nav aria-label="Piè di pagina"><a href="/prodotti/">Prodotti</a><a href="/ricerca/">Ricerca</a><a href="/azienda/">Azienda</a><a href="/contatti/">Contatti</a></nav>
 </div></footer>
-<script data-cfasync="false" src="/js/ngt.js?v=2"></script>
+<script data-cfasync="false" src="/js/ngt.js?v=3"></script>
+<script type="module" src="/js/nex3d.js?v=3"></script>
 </body>
 </html>

@@ -45,18 +45,106 @@
     }
   }
 
-  // apertura: NEX "analizza" la serra
-  var boxes = document.querySelectorAll('.hero .box'), live = document.querySelector('.live');
-  var delay = sp && sp.parentNode ? 1900 : 500;
-  boxes.forEach(function (b, i) { setTimeout(function () { b.classList.add('on'); }, reduce ? 0 : delay + i * 380); });
-  if (live) {
-    setTimeout(function () { live.classList.add('on'); }, reduce ? 0 : delay + boxes.length * 380);
-    var ec = document.getElementById('lv-ec'), ph = document.getElementById('lv-ph'), k = 0;
-    if (ec && ph && !reduce) setInterval(function () {
-      if (document.hidden) return; k++;
-      ec.textContent = (1.8 + [0, .02, .01, -.01][k % 4]).toFixed(2).replace('.', ',') + ' mS/cm';
-      ph.textContent = (5.9 + [0, .01, -.01, .02][k % 4]).toFixed(2).replace('.', ',');
-    }, 2400);
+  // apertura: scansione di NEX, pannello LIVE e telemetria
+  var heroEl = document.querySelector('.hero'), live = document.querySelector('.live');
+  var delay = sp && sp.parentNode ? 1900 : 400;
+  if (heroEl) setTimeout(function () { heroEl.classList.add('scanning'); }, reduce ? 0 : delay);
+  if (live) setTimeout(function () { live.classList.add('on'); }, reduce ? 0 : delay + 1200);
+  var tin = document.querySelector('.tele-in');
+  // la telemetria scorre in continuo solo se non sta tutta sullo schermo
+  if (tin && !reduce && tin.scrollWidth > tin.clientWidth + 4) { tin.innerHTML += tin.innerHTML; tin.parentNode.classList.add('mq'); }
+  var ACTS = ['NEX-F · dosaggio 14 mL', 'NEX-I · irrigazione 2 min', 'NEX-C · nebulizzazione 40 s'];
+  var VALS = { ec: [1.82, 1.83, 1.81, 1.82], ph: [5.91, 5.92, 5.9, 5.91], sub: [57, 58, 58, 57], vpd: [1.05, 1.04, 1.06, 1.05], t: [24.6, 24.7, 24.6, 24.5], ur: [68, 68, 67, 68] };
+  function fmt(k, v) { return (k === 'sub' || k === 'ur') ? String(v) : v.toFixed(k === 'ph' ? 2 : (k === 't' ? 1 : 2)).replace('.', ','); }
+  var tick = 0;
+  function setVals() {
+    document.querySelectorAll('[data-tv]').forEach(function (el) {
+      var k = el.dataset.tv;
+      if (k === 'act') { el.textContent = ACTS[Math.floor(tick / 2) % 3]; return; }
+      var v = VALS[k][tick % 4]; el.textContent = fmt(k, v) + (el.closest('.live') ? (k === 'ec' ? ' mS/cm' : ' kPa') : '');
+    });
+  }
+  if (document.querySelector('[data-tv]') && !reduce) setInterval(function () { if (!document.hidden) { tick++; setVals(); } }, 2000);
+
+  // ciclo raccontato scorrendo: 4 passi x 3 variabili (nutrizione, irrigazione, clima)
+  var cy = document.getElementById('ciclo'), scene = document.getElementById('scene');
+  if (cy && scene) {
+    var steps = cy.querySelectorAll('.cy-steps li'), tabs = cy.querySelectorAll('.sc-tabs button');
+    var spark = function (p) { return '<svg viewBox="0 0 70 16" aria-hidden="true"><polyline fill="none" stroke="#8FA8FF" stroke-width="1.5" points="' + p + '"/></svg>'; };
+    var FLAT = '0,8 12,8 23,7 35,8 47,7 58,8 70,7', UP = '0,13 12,12 23,10 35,9 47,7 58,5 70,4', DN = '0,4 12,5 23,7 35,8 47,10 58,12 70,13';
+    var D = {
+      F: { v: { EC: '1,42 mS/cm', pH: '6,30', Substrato: '58 %', Drenaggio: '24 %', Temperatura: '24,6 °C', VPD: '1,02 kPa' }, bad: ['EC', 'pH'], g: 'NUTRIZIONE',
+        t: 'Nutrizione: EC bassa e pH alto', band: 'fascia obiettivo EC · 1,7–1,9 mS/cm', now: 'ora 1,42', tgt: 'obiettivo 1,80',
+        kv: [['Correzione', '+0,38 mS/cm · −0,4 pH'], ['Modulo', 'NEX-F'], ['Dose', 'A+B 14 mL · acido 3 mL']],
+        at: 'Correzione applicata', acts: [['Pompa A', 'in funzione', 1], ['Pompa B', 'in funzione', 1], ['Acido', '3 mL', 1]], al: 'EC 1,81 · pH 5,9 · nella fascia ✓', akv: [['Tempo', '4 min'], ['Verifica', 'ciclo successivo']] },
+      I: { v: { EC: '1,81 mS/cm', pH: '5,90', Substrato: '41 %', Drenaggio: '12 %', Temperatura: '26,0 °C', VPD: '1,10 kPa' }, bad: ['Substrato', 'Drenaggio'], g: 'IRRIGAZIONE',
+        t: 'Irrigazione: substrato che si asciuga', band: 'fascia obiettivo · 50–65 % umidità substrato', now: 'ora 41 %', tgt: 'obiettivo 58 %',
+        kv: [['Correzione', 'turno anticipato'], ['Modulo', 'NEX-I'], ['Volume', '180 mL per pianta']],
+        at: 'Turno di irrigazione', acts: [['Valvola settore 2', 'aperta', 1], ['Pompa', 'in funzione', 1], ['Drenaggio', 'in misura', 0]], al: 'substrato 57 % · drenaggio 24 % ✓', akv: [['Durata', '2 min'], ['Verifica', 'drenaggio al turno successivo']] },
+      C: { v: { EC: '1,80 mS/cm', pH: '5,90', Substrato: '57 %', Drenaggio: '23 %', Temperatura: '29,1 °C', VPD: '1,45 kPa' }, bad: ['Temperatura', 'VPD'], g: 'CLIMA',
+        t: 'Clima: VPD troppo alto', band: 'fascia obiettivo · 0,8–1,2 kPa', now: 'ora 1,45', tgt: 'obiettivo 1,05',
+        kv: [['Correzione', '−0,40 kPa'], ['Modulo', 'NEX-C'], ['Azioni', 'nebulizzazione + ventilazione']],
+        at: 'Microclima corretto', acts: [['Nebulizzazione', '40 s', 1], ['Ventilazione', '60 %', 1], ['Riscaldamento', 'spento', 0]], al: 'VPD 1,08 kPa · nella fascia ✓', akv: [['Tempo', '12 min'], ['Verifica', 'ciclo successivo']] }
+    };
+    var GROUPS = [['NUTRIZIONE', ['EC', 'pH']], ['IRRIGAZIONE', ['Substrato', 'Drenaggio']], ['CLIMA', ['Temperatura', 'VPD']]];
+    function kv(a) { return '<div class="kv">' + a.map(function (x) { return '<div>' + x[0] + '<b>' + x[1] + '</b></div>'; }).join('') + '</div>'; }
+    function render(step, m) {
+      var d = D[m], h;
+      if (step === 0) {
+        h = '<div><div class="ph"></div><div class="vf"><b class="a"></b><b class="b"></b><b class="c"></b><b class="d"></b></div><div class="rec"><i></i>CAM 01 · LIVE</div><div class="sens">' +
+          GROUPS.map(function (g) { return '<div class="g">' + g[0] + '</div>' + g[1].map(function (k) { var bad = d.bad.indexOf(k) > -1;
+            return '<div class="' + (bad ? 'hi' : '') + '"><span>' + k + '</span><b>' + d.v[k] + '</b>' + spark(bad ? (m === 'C' ? UP : DN) : FLAT) + '</div>'; }).join(''); }).join('') + '</div></div>';
+      } else if (step === 1) {
+        h = '<div><div class="ph"></div><svg class="seg" viewBox="0 0 700 600" preserveAspectRatio="none" aria-hidden="true"><path d="M200 90 C270 30 420 20 500 70 C600 100 650 190 620 270 C660 330 630 440 540 470 C500 530 330 545 270 490 C170 490 110 400 140 320 C90 260 110 140 200 90Z"/></svg>' +
+          '<span class="tag2" style="left:46%;top:9%">Basilico · 94%</span><span class="tag2 b" style="left:46%;top:16%">Stadio vegetativo avanzato</span></div>';
+      } else if (step === 2) {
+        h = '<div class="ch"><h4>DECISIONE · NEX</h4><div class="big">' + d.t + '</div><div class="allv">' +
+          Object.keys(d.v).map(function (k) { return '<div class="' + (d.bad.indexOf(k) > -1 ? 'bad' : 'ok') + '">' + k + '<b>' + d.v[k] + '</b></div>'; }).join('') + '</div>' +
+          '<svg viewBox="0 0 600 170" aria-hidden="true"><rect x="0" y="26" width="600" height="50" fill="rgba(124,224,176,.12)"/><text x="8" y="44" fill="#7CE0B0">' + d.band + '</text>' +
+          '<polyline class="ln" points="0,140 60,138 120,136 180,140 240,142 300,139 360,142 420,144" fill="none" stroke="#FFB86B" stroke-width="3"/><circle cx="420" cy="144" r="6" fill="#FFB86B"/>' +
+          '<line x1="420" y1="144" x2="560" y2="52" stroke="#C8A8FF" stroke-width="2" stroke-dasharray="6 6"/><circle cx="560" cy="52" r="6" fill="none" stroke="#C8A8FF" stroke-width="2"/>' +
+          '<text x="430" y="166" fill="#FFB86B">' + d.now + '</text><text x="440" y="18" fill="#C8A8FF">' + d.tgt + '</text></svg>' + kv(d.kv) + '</div>';
+      } else {
+        h = '<div class="ch"><h4>AZIONE · NEX-' + m + '</h4><div class="big">' + d.at + '</div><div class="acts">' +
+          d.acts.map(function (a) { return '<div class="' + (a[2] ? 'on' : 'off') + '">' + a[0] + '<b>' + a[1] + '</b></div>'; }).join('') + '</div>' +
+          '<svg viewBox="0 0 600 190" aria-hidden="true"><rect x="0" y="26" width="600" height="50" fill="rgba(124,224,176,.12)"/><polyline class="ln" points="0,160 80,158 160,156 240,140 320,100 400,64 480,54 560,51 600,51" fill="none" stroke="#7CE0B0" stroke-width="3"/><circle cx="600" cy="51" r="6" fill="#7CE0B0"/><text x="250" y="120" fill="#7CE0B0">' + d.al + '</text></svg>' + kv(d.akv) + '</div>';
+      }
+      scene.innerHTML = h;
+    }
+    var cur = { s: -1, m: 'F' }, picked = 0;
+    function show(s, m) {
+      if (s === cur.s && m === cur.m) return;
+      cur.s = s; cur.m = m;
+      steps.forEach(function (li, i) { li.classList.toggle('on', i === s); });
+      tabs.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.m === m ? 'true' : 'false'); });
+      render(s, m);
+    }
+    tabs.forEach(function (b) { b.addEventListener('click', function () { picked = Date.now(); show(cur.s < 0 ? 0 : cur.s, b.dataset.m); }); });
+    var bar = cy.querySelector('.cy-steps');
+    function cyFrame() {
+      var r = cy.getBoundingClientRect(), total = r.height - window.innerHeight;
+      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+      if (bar) bar.style.setProperty('--cp', p.toFixed(3));
+      show(Math.min(3, Math.floor(p * 4)), cur.m);
+    }
+    window.addEventListener('scroll', function () { requestAnimationFrame(cyFrame); }, { passive: true });
+    window.addEventListener('resize', cyFrame);
+    cyFrame();
+    // le tre variabili si alternano da sole mentre la sezione è sullo schermo
+    var inView = false;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }).observe(cy.querySelector('.sc'));
+    if (!reduce) setInterval(function () {
+      if (!inView || document.hidden || Date.now() - picked < 15000 || cur.s < 2) return;
+      var order = ['F', 'I', 'C']; show(cur.s, order[(order.indexOf(cur.m) + 1) % 3]);
+    }, 5000);
+  }
+
+  // alone che segue il mouse sulle schede
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.addEventListener('pointermove', function (e) {
+      var k = e.target.closest && e.target.closest('.k'); if (!k) return;
+      var r = k.getBoundingClientRect(); k.style.setProperty('--mx', (e.clientX - r.left) + 'px'); k.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
   }
 
   // comparsa allo scorrimento e numeri che contano
@@ -67,16 +155,14 @@
       el.textContent = pre + Math.round(to * e) + suf; if (q < 1) requestAnimationFrame(st); }
     requestAnimationFrame(st);
   }
-  var els = document.querySelectorAll('.rv, [data-to], .steps');
+  var els = document.querySelectorAll('.rv, [data-to]');
   if ('IntersectionObserver' in window && !reduce) {
-    document.querySelectorAll('.steps').forEach(function (s) { s.style.setProperty('--s', 0); });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
         var el = e.target;
         if (el.classList.contains('rv')) el.classList.add('in');
         if (el.dataset.to) count(el);
-        if (el.classList.contains('steps')) el.style.setProperty('--s', 1);
         io.unobserve(el);
       });
     }, { threshold: .25, rootMargin: '0px 0px -40px 0px' });

@@ -12,7 +12,7 @@ import os
 import re
 
 BASE = "https://neuragrowtech.com"
-VER = "2"
+VER = "3"
 
 PAGES = [  # (file sorgente, percorso pubblico, voce di menu)
     ("home", "/", None),
@@ -65,7 +65,7 @@ FOOT = """</main>
   <span>© 2026 Neura GrowTech · Progetto imprenditoriale in fase di costituzione, nato dalla ricerca del DISTAL, Università di Bologna</span>
   <nav aria-label="Piè di pagina"><a href="/prodotti/">Prodotti</a><a href="/ricerca/">Ricerca</a><a href="/azienda/">Azienda</a><a href="/contatti/">Contatti</a></nav>
 </div></footer>
-<script data-cfasync="false" src="/js/ngt.js?v={ver}"></script>
+<script data-cfasync="false" src="/js/ngt.js?v={ver}"></script>{extra}
 </body>
 </html>
 """
@@ -94,7 +94,7 @@ def build(root):
                              [("it", "/"), ("en", "/en/"), ("es", "/es/"), ("x-default", "/")])
         html = HEAD.format(title=title, desc=meta(src, "description"), url=BASE + path, alts=alts, base=BASE, ver=VER,
                            bodycls="photo" if meta(src, "photo") else "", splash=SPLASH if meta(src, "splash") else "",
-                           menu=menu, mmenu=mmenu, path=path) + body.strip() + "\n" + FOOT.format(ver=VER)
+                           menu=menu, mmenu=mmenu, path=path) + body.strip() + "\n" + FOOT.format(ver=VER, extra=('\n<script type="module" src="%s?v=%s"></script>' % (meta(src, "script"), VER)) if meta(src, "script") else "")
         dest = os.path.join(root, path.strip("/"), "index.html")
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         open(dest, "w", encoding="utf-8").write(html)
