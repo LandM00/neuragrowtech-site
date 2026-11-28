@@ -74,17 +74,17 @@
     var FLAT = '0,8 12,8 23,7 35,8 47,7 58,8 70,7', UP = '0,13 12,12 23,10 35,9 47,7 58,5 70,4', DN = '0,4 12,5 23,7 35,8 47,10 58,12 70,13';
     var D = {
       F: { v: { EC: '1,42 mS/cm', pH: '6,30', Substrato: '58 %', Drenaggio: '24 %', Temperatura: '24,6 °C', VPD: '1,02 kPa' }, bad: ['EC', 'pH'], g: 'NUTRIZIONE',
-        t: 'Nutrizione: EC bassa e pH alto', band: 'fascia obiettivo EC · 1,7–1,9 mS/cm', now: 'ora 1,42', tgt: 'obiettivo 1,80',
+        t: 'Nutrizione: EC sotto set-point, pH elevato', band: 'intervallo ottimale EC · 1,7–1,9 mS/cm', now: 'attuale 1,42', tgt: 'set-point 1,80',
         kv: [['Correzione', '+0,38 mS/cm · −0,4 pH'], ['Modulo', 'NEX-F'], ['Dose', 'A+B 14 mL · acido 3 mL']],
-        at: 'Correzione applicata', acts: [['Pompa A', 'in funzione', 1], ['Pompa B', 'in funzione', 1], ['Acido', '3 mL', 1]], al: 'EC 1,81 · pH 5,9 · nella fascia ✓', akv: [['Tempo', '4 min'], ['Verifica', 'ciclo successivo']] },
+        at: 'Correzione eseguita', acts: [['Pompa A', 'in funzione', 1], ['Pompa B', 'in funzione', 1], ['Acido', '3 mL', 1]], al: 'EC 1,81 · pH 5,9 · valori ottimali ✓', akv: [['Tempo', '4 min'], ['Verifica', 'ciclo successivo']] },
       I: { v: { EC: '1,81 mS/cm', pH: '5,90', Substrato: '41 %', Drenaggio: '12 %', Temperatura: '26,0 °C', VPD: '1,10 kPa' }, bad: ['Substrato', 'Drenaggio'], g: 'IRRIGAZIONE',
-        t: 'Irrigazione: substrato che si asciuga', band: 'fascia obiettivo · 50–65 % umidità substrato', now: 'ora 41 %', tgt: 'obiettivo 58 %',
-        kv: [['Correzione', 'turno anticipato'], ['Modulo', 'NEX-I'], ['Volume', '180 mL per pianta']],
-        at: 'Turno di irrigazione', acts: [['Valvola settore 2', 'aperta', 1], ['Pompa', 'in funzione', 1], ['Drenaggio', 'in misura', 0]], al: 'substrato 57 % · drenaggio 24 % ✓', akv: [['Durata', '2 min'], ['Verifica', 'drenaggio al turno successivo']] },
+        t: 'Irrigazione: contenuto idrico del substrato in calo', band: 'intervallo ottimale · 50–65 % umidità del substrato', now: 'attuale 41 %', tgt: 'set-point 58 %',
+        kv: [['Correzione', 'intervento anticipato'], ['Modulo', 'NEX-I'], ['Volume', '180 mL per pianta']],
+        at: 'Intervento irriguo', acts: [['Valvola settore 2', 'aperta', 1], ['Pompa', 'in funzione', 1], ['Drenaggio', 'in misura', 0]], al: 'substrato 57 % · drenaggio 24 % ✓', akv: [['Durata', '2 min'], ['Verifica', 'drenaggio al turno successivo']] },
       C: { v: { EC: '1,80 mS/cm', pH: '5,90', Substrato: '57 %', Drenaggio: '23 %', Temperatura: '29,1 °C', VPD: '1,45 kPa' }, bad: ['Temperatura', 'VPD'], g: 'CLIMA',
-        t: 'Clima: VPD troppo alto', band: 'fascia obiettivo · 0,8–1,2 kPa', now: 'ora 1,45', tgt: 'obiettivo 1,05',
+        t: 'Clima: VPD oltre la soglia', band: 'intervallo ottimale VPD · 0,8–1,2 kPa', now: 'attuale 1,45', tgt: 'set-point 1,05',
         kv: [['Correzione', '−0,40 kPa'], ['Modulo', 'NEX-C'], ['Azioni', 'nebulizzazione + ventilazione']],
-        at: 'Microclima corretto', acts: [['Nebulizzazione', '40 s', 1], ['Ventilazione', '60 %', 1], ['Riscaldamento', 'spento', 0]], al: 'VPD 1,08 kPa · nella fascia ✓', akv: [['Tempo', '12 min'], ['Verifica', 'ciclo successivo']] }
+        at: 'Microclima riportato nei valori ottimali', acts: [['Nebulizzazione', '40 s', 1], ['Ventilazione', '60 %', 1], ['Riscaldamento', 'spento', 0]], al: 'VPD 1,08 kPa · valori ottimali ✓', akv: [['Tempo', '12 min'], ['Verifica', 'ciclo successivo']] }
     };
     var GROUPS = [['NUTRIZIONE', ['EC', 'pH']], ['IRRIGAZIONE', ['Substrato', 'Drenaggio']], ['CLIMA', ['Temperatura', 'VPD']]];
     function kv(a) { return '<div class="kv">' + a.map(function (x) { return '<div>' + x[0] + '<b>' + x[1] + '</b></div>'; }).join('') + '</div>'; }
@@ -137,9 +137,9 @@
     var inView = false;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }).observe(cy.querySelector('.sc'));
     if (!reduce) setInterval(function () {
-      if (!inView || document.hidden || Date.now() - picked < 15000 || cur.s < 2) return;
+      if (!inView || document.hidden || Date.now() - picked < 10000 || cur.s === 1) return;
       var order = ['F', 'I', 'C']; show(cur.s, order[(order.indexOf(cur.m) + 1) % 3]);
-    }, 5000);
+    }, 3000);
   }
 
   // alone che segue il mouse sulle schede
