@@ -413,3 +413,56 @@ footer nav a:first-child{margin-left:0}
 }
 
 .shot{aspect-ratio:4/3;border-radius:18px;background-size:cover;background-position:center;border:1px solid var(--line)}
+
+/* ---- Globo: dove cresce l'agricoltura di precisione ---- */
+.globo{position:relative;overflow:hidden}
+.gl-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2.5rem;align-items:center}
+.globo h2 .gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.globo .lead{margin-bottom:1.8rem}
+.gl-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.8rem}
+.gl-chip{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:.85rem;padding:8px 13px;border-radius:999px;border:1px solid var(--line);color:var(--faint);background:transparent;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.gl-chip[aria-pressed="true"]{color:var(--ink);border-color:var(--btn-o);background:var(--card)}
+.gl-chip i{width:10px;height:10px;flex:none;opacity:.45;transition:opacity .2s}
+.gl-chip[aria-pressed="true"] i{opacity:1}
+.gl-chip:focus-visible{outline:2px solid var(--eb);outline-offset:2px}
+.i-nex{border-radius:50%;background:#5CF0C8;box-shadow:0 0 10px #5CF0C8}
+.i-dist{border-radius:50%;background:#5CC8FF}
+.i-res{background:#C08BFF;transform:rotate(45deg) scale(.85)}
+.i-vf{background:#FF8FD0;border-radius:2px}
+.gl-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:1.3rem}
+.gl-stats b{display:block;font-family:Archivo,sans-serif;font-size:2rem;font-weight:700;line-height:1.1}
+.gl-stats b.gl-n{color:#1FBF94}
+[data-theme="dark"] .gl-stats b.gl-n{color:#5CF0C8}
+.gl-stats span{display:block;font-family:Mono,monospace;font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);line-height:1.4;margin-top:.3rem}
+.gl-disc{margin:1.4rem 0 0;font-size:.8rem;color:var(--faint);border-left:2px solid var(--line);padding-left:12px;max-width:56ch}
+.gl-vis{position:relative;width:100%;max-width:640px;justify-self:center}
+.gl-stage{position:relative;aspect-ratio:1;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gl-stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;opacity:0;transition:opacity .8s}
+.globo.ready .gl-stage canvas{opacity:1}
+.gl-hint{position:absolute;top:0;right:0;font-family:Mono,monospace;font-size:.7rem;color:var(--faint)}
+.gl-card{--c:#5CF0C8;position:absolute;left:0;bottom:4%;width:min(270px,62%);padding:14px 16px;border-radius:14px;background:rgba(12,14,38,.9);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 18px 40px rgba(0,0,0,.35);color:#EEF0FF;text-align:left;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.gl-card:empty{display:none}
+.gl-card.in{animation:glIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes glIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.gl-card .gl-st{font-family:Mono,monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c);display:flex;align-items:center;gap:7px}
+.gl-card .gl-st:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.gl-card h4{font-family:Archivo,sans-serif;font-size:1.05rem;margin:.45rem 0 .2rem;line-height:1.2}
+.gl-card .gl-big{display:block;font-family:Archivo,sans-serif;font-size:1.6rem;line-height:1.1;margin:.2rem 0 .1rem}
+.gl-card p{margin:0;font-size:.82rem;color:#B4B9DA;line-height:1.45}
+.gl-card .gl-src{margin-top:.6rem;padding-top:.5rem;border-top:1px solid rgba(160,150,255,.16);font-family:Mono,monospace;font-size:.66rem;color:#8A8FB5}
+.gl-list{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html:not(.js) .gl-vis{display:none}
+html:not(.js) .gl-list{position:static;width:auto;height:auto;clip:auto;white-space:normal;max-width:1180px;margin:2rem auto 0;padding:0 32px;color:var(--muted);font-size:.9rem}
+html:not(.js) .gl-chips{display:none}
+@media (max-width:900px){
+  .gl-grid{grid-template-columns:minmax(0,1fr);gap:1.2rem}
+  .gl-txt{display:contents}
+  .gl-vis{order:2;max-width:520px}
+  .gl-stats{order:3}.gl-disc{order:4}
+  .gl-hint{position:static;display:block;text-align:center;margin:-.4rem 0 .8rem}
+  .gl-card{position:relative;left:auto;bottom:auto;width:auto;min-height:132px}
+}
+@media (max-width:560px){
+  .gl-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1rem}
+  .gl-chip{font-size:.8rem;padding:7px 11px}
+}

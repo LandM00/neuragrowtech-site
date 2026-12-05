@@ -22,7 +22,7 @@
 <link rel="icon" href="/img/logo/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
 <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/ngt.css?v=5">
+<link rel="stylesheet" href="/css/ngt.css?v=7">
 </head>
 <body class="photo">
 <a class="skip" href="#main">Vai al contenuto</a>
@@ -109,6 +109,47 @@
   </div>
 </div></section>
 
+<section class="sec globo" id="globo">
+  <div class="wrap gl-grid">
+    <div class="gl-txt">
+      <span class="eyebrow rv">Agricoltura in ambiente controllato</span>
+      <h2 class="rv">Dove cresce l’agricoltura <span class="gt">di precisione.</span></h2>
+      <p class="lead rv">I principali distretti serricoli, i centri di ricerca e i poli del vertical farming. In evidenza, i siti in cui NEX è già stato messo alla prova.</p>
+      <div class="gl-chips rv" role="group" aria-label="Filtra i punti sulla mappa">
+        <button class="gl-chip" data-cat="nex" aria-pressed="true"><i class="i-nex"></i>Piloti NEX</button>
+        <button class="gl-chip" data-cat="dist" aria-pressed="true"><i class="i-dist"></i>Distretti serricoli</button>
+        <button class="gl-chip" data-cat="res" aria-pressed="true"><i class="i-res"></i>Centri di ricerca</button>
+        <button class="gl-chip" data-cat="vf" aria-pressed="true"><i class="i-vf"></i>Vertical farm</button>
+      </div>
+      <div class="gl-stats rv">
+        <div><b class="gl-n">2</b><span>Piloti NEX<br>in Italia</span></div>
+        <div><b>7</b><span>Distretti<br>serricoli</span></div>
+        <div><b>4</b><span>Centri di<br>ricerca</span></div>
+        <div><b>4</b><span>Poli<br>vertical farm</span></div>
+      </div>
+      <p class="gl-disc rv">Distretti, centri di ricerca e poli di vertical farming sono riportati a scopo informativo, da fonti pubbliche: non sono partner né clienti di Neura GrowTech. Posizioni indicative.</p>
+    </div>
+    <div class="gl-vis">
+      <div class="gl-stage"><canvas aria-hidden="true"></canvas></div>
+      <span class="gl-hint">trascina per ruotare · tocca un punto</span>
+      <div class="gl-card" aria-live="polite"></div>
+    </div>
+  </div>
+  <ul class="gl-list">
+    <li>Pilota NEX · Leverano (LE), Puglia</li>
+    <li>Pilota NEX · Bologna, in collaborazione con DISTAL – Università di Bologna</li>
+    <li>Almería, Spagna · 33.787 ha di colture protette (Junta de Andalucía, stima 2024)</li>
+    <li>Zuid-Holland (Westland), Paesi Bassi · oltre 4.000 ha di serre, circa il 60% del totale olandese (InnovationQuarter)</li>
+    <li>Antalya, Turchia · 31.600 ha di serre, il 46% del totale turco (Hortidaily, 2025)</li>
+    <li>Shouguang, Cina · 40.000 ha di serre orticole (China Daily, 2022)</li>
+    <li>Souss-Massa, Marocco · 13.385 ha di orticoltura in serra nel 2019 (FreshPlaza, 2022)</li>
+    <li>Leamington, Canada · circa 800 ha di serre (NASA Earth Observatory, 2026)</li>
+    <li>Ragusa, Sicilia · circa il 30% delle serre italiane (Petino et al., 2022)</li>
+    <li>Centri di ricerca · Wageningen University &amp; Research; Cornell University (CEA); University of Arizona (CEAC); Chiba University</li>
+    <li>Vertical farm · Dubai; Singapore; Tokyo; Lombardia (Cirimido, CO)</li>
+  </ul>
+</section>
+
 <div class="trust"><div class="wrap"><span><b>Spin-off</b> · DISTAL, Università di Bologna</span><span><b>TRL 6</b> · validato in ambiente operativo</span><span><b>Brevetto</b> · domanda UIBM depositata</span><span><b>GEO</b> · Earth Observation, in sviluppo</span></div></div>
 
 <section class="end"><div class="wrap">
@@ -121,6 +162,7 @@
   <span>© 2026 Neura GrowTech · Progetto imprenditoriale in fase di costituzione, nato dalla ricerca del DISTAL, Università di Bologna</span>
   <nav aria-label="Piè di pagina"><a href="/prodotti/">Prodotti</a><a href="/ricerca/">Ricerca</a><a href="/azienda/">Azienda</a><a href="/contatti/">Contatti</a></nav>
 </div></footer>
-<script data-cfasync="false" src="/js/ngt.js?v=5"></script>
+<script data-cfasync="false" src="/js/ngt.js?v=7"></script>
+<script type="module" src="/js/globe.js?v=7"></script>
 </body>
 </html>
