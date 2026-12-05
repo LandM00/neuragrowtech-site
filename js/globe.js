@@ -34,8 +34,10 @@ function init(root) {
   const on = { nex: 1, dist: 1, res: 1, vf: 1 };
 
   let land = null, W = 0, H = 0, R = 0, cx = 0, cy = 0, dpr = 1, ctx = cv.getContext('2d');
-  let rl = -14, rp = 38, tl = rl, tp = rp;           // rotazione attuale / obiettivo (lon centrale, lat centrale)
-  let sel = 0, tourT = 0, idleUntil = 0, visible = false, raf = 0, last = 0, drag = null, mobile = false;
+  let rl = 42, rp = 30;                              // longitudine e latitudine al centro della vista
+  const SPEED = 0.0045;                              // gradi al millisecondo (un giro in ~80 s)
+  const ss = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+  let sel = -1, lockUntil = 0, visible = false, raf = 0, last = 0, drag = null, mobile = false;
 
   function size() {
     const r = box.getBoundingClientRect();
@@ -110,8 +112,9 @@ function init(root) {
     for (const i of order) {
       const p = P[i]; if (!on[p.cat]) continue;
       const q = proj(p.lon, p.lat); p.q = q; if (q[2] < 0.2) continue;
-      const a = Math.min(1, 0.3 + q[2]), c = COL[p.cat], x = q[0], y = q[1];
-      ctx.globalAlpha = a;
+      const sc = ss(0.2, 0.45, q[2]), a = Math.min(1, 0.25 + q[2]) * sc, c = COL[p.cat], x = q[0], y = q[1];
+      if (sc <= 0.01) continue;
+      ctx.globalAlpha = a; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.translate(-x, -y);
       if (p.cat === 'nex') {
         const ph = (t / 1600 + i * .5) % 1;
         ctx.strokeStyle = c; ctx.globalAlpha = a * (1 - ph) * .7; ctx.lineWidth = 1.4;
@@ -126,8 +129,9 @@ function init(root) {
         else ctx.arc(x, y, 3.8, 0, 7);
         ctx.fill();
       }
-      if (i === sel) { ctx.strokeStyle = '#fff'; ctx.globalAlpha = .9; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, 15, 0, 7); ctx.stroke(); ctx.globalAlpha = a; }
-      if ((!mobile || p.cat === 'nex' || i === sel) && q[2] > 0.35) labs.push(i);
+      if (i === sel) { ctx.strokeStyle = '#fff'; ctx.globalAlpha = .9 * sc; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, 15, 0, 7); ctx.stroke(); ctx.globalAlpha = a; }
+      ctx.restore();
+      if (q[2] > 0.66) labs.push(i);
       ctx.globalAlpha = 1;
     }
     // etichette senza sovrapposizioni: prima selezionato, poi piloti NEX, poi gli altri
@@ -144,7 +148,7 @@ function init(root) {
       }
       if (!placed) continue;
       boxes.push(placed[3]);
-      ctx.globalAlpha = Math.min(1, 0.3 + c); ctx.textAlign = placed[2] > 0 ? 'left' : 'right';
+      ctx.globalAlpha = ss(0.66, 0.86, c); ctx.textAlign = placed[2] > 0 ? 'left' : 'right';
       ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(7,9,32,.9)'; ctx.strokeText(p.lab, placed[0], placed[1]);
       ctx.fillStyle = i === sel ? '#FFFFFF' : p.cat === 'nex' ? '#CFFFF0' : '#B9BEE0'; ctx.fillText(p.lab, placed[0], placed[1]);
     }
@@ -156,18 +160,18 @@ function init(root) {
     card.innerHTML = `<div class="gl-st">${CAT[p.cat]}</div><h4>${p.t}</h4>${p.big ? `<b class="gl-big">${p.big}</b>` : ''}<p>${p.tx}</p>${p.src ? `<div class="gl-src">Fonte: ${p.src}</div>` : ''}`;
     card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
   }
-  function select(i, rotate) {
-    sel = i; showCard(i);
-    if (rotate) { const p = P[i]; tl = p.lon; tp = Math.max(-5, Math.min(42, p.lat * .85)); }
+  function select(i) { if (i === sel) return; sel = i; if (i >= 0) showCard(i); }
+  function front() { // il punto attivo più frontale
+    let best = -1, bc = 0.72;
+    P.forEach((p, i) => { if (!on[p.cat]) return; const c = proj(p.lon, p.lat)[2] + (i === sel ? 0.04 : 0); if (c > bc) { bc = c; best = i; } });
+    return best;
   }
-  function nextVisible(i) { for (let k = 1; k <= P.length; k++) { const j = (i + k) % P.length; if (on[P[j].cat]) return j; } return i; }
   function frame(t) {
     raf = 0; if (!visible) return;
     const dt = Math.min(64, t - (last || t)); last = t;
     if (!drag) {
-      if (t > idleUntil && !reduce) { tourT += dt; if (tourT > 4800) { tourT = 0; select(nextVisible(sel), true); } }
-      let d = ((tl - rl + 540) % 360) - 180; rl += d * Math.min(1, dt / 520); rp += (tp - rp) * Math.min(1, dt / 520);
-      if (Math.abs(d) < .3 && !reduce && t > idleUntil) { rl -= dt * .002; tl = rl; }
+      if (!reduce) rl = (rl - dt * SPEED + 540) % 360 - 180;
+      if (t > lockUntil) { const f = front(); if (f >= 0) select(f); }
     }
     draw(t);
     raf = requestAnimationFrame(frame);
@@ -179,30 +183,30 @@ function init(root) {
     P.forEach((p, i) => { if (!on[p.cat] || !p.q || p.q[2] < .2) return; const d = (p.q[0] - x) ** 2 + (p.q[1] - y) ** 2; if (d < bd) { bd = d; best = i; } });
     return best;
   }
-  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, l: rl, p: rp, moved: false, id: e.pointerId }; idleUntil = performance.now() + 9000; });
+  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, l: rl, p: rp, moved: false, id: e.pointerId }; });
   addEventListener('pointermove', e => {
     if (drag) {
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
-      if (drag.moved) { rl = tl = drag.l - dx / R * 57; rp = tp = Math.max(-30, Math.min(60, drag.p + dy / R * 57)); kick(); }
+      if (drag.moved) { rl = drag.l - dx / R * 57; rp = Math.max(-30, Math.min(60, drag.p + dy / R * 57)); kick(); }
     } else if (e.target === cv && matchMedia('(hover:hover)').matches) {
       const i = hit(e); cv.style.cursor = i >= 0 ? 'pointer' : 'grab';
-      if (i >= 0 && i !== sel) { select(i, false); idleUntil = performance.now() + 9000; }
+      if (i >= 0) { select(i); lockUntil = performance.now() + 5000; }
     }
   });
   addEventListener('pointerup', e => {
-    if (!drag) return; const d = drag; drag = null; idleUntil = performance.now() + 9000;
-    if (!d.moved) { const i = hit(e); if (i >= 0) select(i, true); }
+    if (!drag) return; const d = drag; drag = null;
+    if (!d.moved) { const i = hit(e); if (i >= 0) { select(i); lockUntil = performance.now() + 7000; } }
   });
   root.querySelectorAll('.gl-chip').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.cat; on[k] = on[k] ? 0 : 1; b.setAttribute('aria-pressed', on[k] ? 'true' : 'false');
-    if (!on[P[sel].cat]) select(nextVisible(sel), true);
-    idleUntil = performance.now() + 6000; kick(); if (!visible) draw(performance.now());
+    lockUntil = 0; if (sel >= 0 && !on[P[sel].cat]) { sel = -1; const f = front(); if (f >= 0) select(f); }
+    kick(); if (!visible) draw(performance.now());
   }));
   new ResizeObserver(() => { size(); draw(performance.now()); }).observe(box);
   new IntersectionObserver(es => { visible = es[0].isIntersecting && !document.hidden; kick(); }, { rootMargin: '100px' }).observe(box);
   document.addEventListener('visibilitychange', () => { visible = !document.hidden && box.getBoundingClientRect().bottom > 0 && box.getBoundingClientRect().top < innerHeight; kick(); });
-  size(); select(0, true); rl = tl; rp = tp;
+  size(); select(front() >= 0 ? front() : 1);
   fetch('/js/globe-land.json?v=1').then(r => r.json()).then(a => {
     land = new Float32Array(a.length / 2 * 3);
     for (let i = 0, k = 0; i < a.length; i += 2, k += 3) { const la = a[i + 1] / 10 * D; land[k] = a[i] / 10 * D; land[k + 1] = Math.sin(la); land[k + 2] = Math.cos(la); } root.classList.add('ready'); draw(performance.now()); });
