@@ -466,3 +466,9 @@ html:not(.js) .gl-chips{display:none}
   .gl-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1rem}
   .gl-chip{font-size:.8rem;padding:7px 11px}
 }
+
+/* LinkedIn */
+footer nav a.li{display:inline-flex;vertical-align:middle}
+footer nav a.li svg{width:16px;height:16px;fill:currentColor}
+.li-btn{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.6rem}
+.li-btn svg{width:18px;height:18px;fill:currentColor}
