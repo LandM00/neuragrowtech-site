@@ -1,0 +1,71 @@
+<!-- title: Esplora la serra in 3D · Neura GrowTech -->
+<!-- description: Entra in una serra e in una vertical farm in 3D e scopri come NEX osserva, comprende, decide e agisce: drone autonomo, unità su binario e moduli per nutrizione, irrigazione e clima. -->
+<!-- photo: 1 -->
+<!-- script: /js/esplora.js -->
+<section class="ex" id="ex" aria-label="Esplorazione 3D di una serra e di una vertical farm">
+  <canvas aria-hidden="true"></canvas>
+  <div class="ex-load" aria-hidden="true"><span></span>Caricamento della serra…</div>
+  <div class="ex-fallback">
+    <p><b>Il tuo dispositivo non supporta la grafica 3D.</b> Qui sotto trovi gli stessi passi spiegati a parole.</p>
+    <a class="btn o" href="#come-funziona">Leggi come funziona ↓</a>
+  </div>
+  <div class="ex-hs"></div>
+
+  <div class="ex-bar">
+    <div class="ex-env" role="group" aria-label="Ambiente">
+      <button type="button" data-env="serra" aria-pressed="true">Serra</button>
+      <button type="button" data-env="vf" aria-pressed="false">Vertical farm</button>
+    </div>
+    <div class="ex-mode" role="group" aria-label="Modalità">
+      <button type="button" data-mode="guided" aria-pressed="true">Percorso guidato</button>
+      <button type="button" data-mode="free" aria-pressed="false">Esplorazione libera</button>
+    </div>
+    <span class="ex-tag">Rendering illustrativo</span>
+  </div>
+
+  <div class="ex-panel" aria-live="polite">
+    <div class="ex-st"></div>
+    <h3></h3>
+    <p></p>
+    <div class="rw"></div>
+    <div class="ex-x">valori di esempio</div>
+  </div>
+
+  <div class="ex-info ex-card" hidden>
+    <button class="x" type="button" aria-label="Chiudi">×</button>
+    <div class="ex-st"></div><h3></h3><p></p><a class="btn p" href="/prodotti/">Scopri NEX →</a>
+  </div>
+  <div class="ex-plant ex-card" hidden>
+    <button class="x" type="button" aria-label="Chiudi">×</button>
+    <div class="ex-st">Pianta selezionata</div><h3></h3>
+    <div class="r"><span>Stadio</span><b class="s1"></b></div>
+    <div class="r"><span>Riconoscimento</span><b class="s2"></b></div>
+    <div class="r"><span>Stato</span><b class="s3"></b></div>
+    <div class="ex-x">valori di esempio</div>
+  </div>
+
+  <nav class="ex-steps" aria-label="Passi del percorso">
+    <button type="button"><em>01</em>Osserva</button><button type="button"><em>02</em>Comprende</button><button type="button"><em>03</em>Decide</button><button type="button"><em>04</em>Agisce</button>
+  </nav>
+  <div class="ex-ctl">
+    <button class="ex-prev" type="button" aria-label="Passo precedente">‹</button>
+    <button class="ex-play" type="button" aria-pressed="true" aria-label="Metti in pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button>
+    <button class="ex-next" type="button" aria-label="Passo successivo">›</button>
+  </div>
+  <p class="ex-hint">Trascina per guardarti intorno · tocca una pianta o un punto luminoso</p>
+  <a class="ex-down" href="#come-funziona" aria-label="Scorri al testo">↓</a>
+</section>
+
+<section class="sec" id="come-funziona"><div class="wrap">
+  <span class="eyebrow rv">Come funziona</span>
+  <h2 class="rv">Quattro passi, in serra e in vertical farm.</h2>
+  <p class="lead rv">NEX lavora in anello chiuso: osserva la coltura, interpreta i dati, decide l’intervento e lo esegue, poi ne verifica l’effetto. In serra osserva con un drone autonomo; in vertical farm con unità che scorrono su binario lungo ogni livello.</p>
+  <div class="g4">
+    <div class="k rv"><span class="n">01</span><h3>Osserva</h3><p>In serra un drone con telecamera decolla dalla base di ricarica e sorvola le colture basse, o vola tra i filari di quelle alte come il pomodoro. In vertical farm un’unità per livello scorre sul binario. I sensori misurano substrato, soluzione nutritiva e clima.</p></div>
+    <div class="k rv"><span class="n">02</span><h3>Comprende</h3><p>La visione artificiale riconosce specie, stadio di crescita e anomalie; le misure vengono confrontate con gli intervalli ottimali della coltura.</p></div>
+    <div class="k rv"><span class="n">03</span><h3>Decide</h3><p>NEX calcola un piano d’intervento coordinato per nutrizione (NEX-F), irrigazione (NEX-I) e clima (NEX-C).</p></div>
+    <div class="k rv"><span class="n">04</span><h3>Agisce</h3><p>I moduli comandano pompe dosatrici, elettrovalvole, ventilazione e nebulizzazione; una nuova misura verifica il risultato.</p></div>
+  </div>
+  <p class="ex-note rv">La scena 3D è un rendering illustrativo: drone, unità su binario e ambienti sono stilizzati e i valori mostrati sono di esempio.</p>
+  <div class="cta rv"><a class="btn p" href="/prodotti/">Scopri NEX →</a><a class="btn o" href="/gioco/">Prova la simulazione</a><a class="btn o" href="/contatti/">Contattaci</a></div>
+</div></section>

@@ -12,7 +12,7 @@ import os
 import re
 
 BASE = "https://neuragrowtech.com"
-VER = "9"
+VER = "11"
 
 PAGES = [  # (file sorgente, percorso pubblico, voce di menu)
     ("home", "/", None),
@@ -20,6 +20,7 @@ PAGES = [  # (file sorgente, percorso pubblico, voce di menu)
     ("ricerca", "/ricerca/", "Ricerca"),
     ("azienda", "/azienda/", "Azienda"),
     ("contatti", "/contatti/", "Contatti"),
+    ("esplora", "/esplora/", None),
 ]
 
 HEAD = """<!doctype html>

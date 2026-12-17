@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esplora la serra in 3D · Neura GrowTech</title>
+<script data-cfasync="false">(function(){var t;try{t=localStorage.getItem("ngt-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<meta name="description" content="Entra in una serra e in una vertical farm in 3D e scopri come NEX osserva, comprende, decide e agisce: drone autonomo, unità su binario e moduli per nutrizione, irrigazione e clima.">
+<link rel="canonical" href="https://neuragrowtech.com/esplora/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neura GrowTech">
+<meta property="og:title" content="Esplora la serra in 3D · Neura GrowTech">
+<meta property="og:description" content="Entra in una serra e in una vertical farm in 3D e scopri come NEX osserva, comprende, decide e agisce: drone autonomo, unità su binario e moduli per nutrizione, irrigazione e clima.">
+<meta property="og:url" content="https://neuragrowtech.com/esplora/">
+<meta property="og:image" content="https://neuragrowtech.com/img/pilota/wide.jpg">
+<meta property="og:locale" content="it_IT">
+<meta name="theme-color" content="#07081A">
+<link rel="icon" href="/img/logo/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/ngt.css?v=11">
+</head>
+<body class="photo">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="/" aria-label="Neura GrowTech, torna alla home"><img class="l" src="/img/logo/neura-growtech-lockup-light.svg" alt="Neura GrowTech" width="243" height="113"><img class="c" src="/img/logo/neura-growtech-lockup.svg" alt="" width="243" height="113"></a>
+  <nav aria-label="Principale"><ul><li><a href="/prodotti/">Prodotti</a></li><li><a href="/ricerca/">Ricerca</a></li><li><a href="/azienda/">Azienda</a></li><li><a href="/contatti/">Contatti</a></li></ul></nav>
+  <div class="r">
+    <button class="tt" id="tt" type="button" aria-label="Tema chiaro o scuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
+    <span class="lang"><a href="/esplora/" aria-current="page" lang="it">IT</a> · <a href="/en/" lang="en" hreflang="en">EN</a> · <a href="/es/" lang="es" hreflang="es">ES</a></span>
+    <button class="mb" id="mb" type="button" aria-label="Menu" aria-controls="mnav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<nav class="mnav" id="mnav" aria-label="Menu"><a href="/prodotti/">Prodotti</a><a href="/ricerca/">Ricerca</a><a href="/azienda/">Azienda</a><a href="/contatti/">Contatti</a><div class="lang2"><a href="/esplora/" lang="it">IT</a><a href="/en/" lang="en">EN</a><a href="/es/" lang="es">ES</a></div></nav>
+<main id="main">
+<section class="ex" id="ex" aria-label="Esplorazione 3D di una serra e di una vertical farm">
+  <canvas aria-hidden="true"></canvas>
+  <div class="ex-load" aria-hidden="true"><span></span>Caricamento della serra…</div>
+  <div class="ex-fallback">
+    <p><b>Il tuo dispositivo non supporta la grafica 3D.</b> Qui sotto trovi gli stessi passi spiegati a parole.</p>
+    <a class="btn o" href="#come-funziona">Leggi come funziona ↓</a>
+  </div>
+  <div class="ex-hs"></div>
+
+  <div class="ex-bar">
+    <div class="ex-env" role="group" aria-label="Ambiente">
+      <button type="button" data-env="serra" aria-pressed="true">Serra</button>
+      <button type="button" data-env="vf" aria-pressed="false">Vertical farm</button>
+    </div>
+    <div class="ex-mode" role="group" aria-label="Modalità">
+      <button type="button" data-mode="guided" aria-pressed="true">Percorso guidato</button>
+      <button type="button" data-mode="free" aria-pressed="false">Esplorazione libera</button>
+    </div>
+    <span class="ex-tag">Rendering illustrativo</span>
+  </div>
+
+  <div class="ex-panel" aria-live="polite">
+    <div class="ex-st"></div>
+    <h3></h3>
+    <p></p>
+    <div class="rw"></div>
+    <div class="ex-x">valori di esempio</div>
+  </div>
+
+  <div class="ex-info ex-card" hidden>
+    <button class="x" type="button" aria-label="Chiudi">×</button>
+    <div class="ex-st"></div><h3></h3><p></p><a class="btn p" href="/prodotti/">Scopri NEX →</a>
+  </div>
+  <div class="ex-plant ex-card" hidden>
+    <button class="x" type="button" aria-label="Chiudi">×</button>
+    <div class="ex-st">Pianta selezionata</div><h3></h3>
+    <div class="r"><span>Stadio</span><b class="s1"></b></div>
+    <div class="r"><span>Riconoscimento</span><b class="s2"></b></div>
+    <div class="r"><span>Stato</span><b class="s3"></b></div>
+    <div class="ex-x">valori di esempio</div>
+  </div>
+
+  <nav class="ex-steps" aria-label="Passi del percorso">
+    <button type="button"><em>01</em>Osserva</button><button type="button"><em>02</em>Comprende</button><button type="button"><em>03</em>Decide</button><button type="button"><em>04</em>Agisce</button>
+  </nav>
+  <div class="ex-ctl">
+    <button class="ex-prev" type="button" aria-label="Passo precedente">‹</button>
+    <button class="ex-play" type="button" aria-pressed="true" aria-label="Metti in pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button>
+    <button class="ex-next" type="button" aria-label="Passo successivo">›</button>
+  </div>
+  <p class="ex-hint">Trascina per guardarti intorno · tocca una pianta o un punto luminoso</p>
+  <a class="ex-down" href="#come-funziona" aria-label="Scorri al testo">↓</a>
+</section>
+
+<section class="sec" id="come-funziona"><div class="wrap">
+  <span class="eyebrow rv">Come funziona</span>
+  <h2 class="rv">Quattro passi, in serra e in vertical farm.</h2>
+  <p class="lead rv">NEX lavora in anello chiuso: osserva la coltura, interpreta i dati, decide l’intervento e lo esegue, poi ne verifica l’effetto. In serra osserva con un drone autonomo; in vertical farm con unità che scorrono su binario lungo ogni livello.</p>
+  <div class="g4">
+    <div class="k rv"><span class="n">01</span><h3>Osserva</h3><p>In serra un drone con telecamera decolla dalla base di ricarica e sorvola le colture basse, o vola tra i filari di quelle alte come il pomodoro. In vertical farm un’unità per livello scorre sul binario. I sensori misurano substrato, soluzione nutritiva e clima.</p></div>
+    <div class="k rv"><span class="n">02</span><h3>Comprende</h3><p>La visione artificiale riconosce specie, stadio di crescita e anomalie; le misure vengono confrontate con gli intervalli ottimali della coltura.</p></div>
+    <div class="k rv"><span class="n">03</span><h3>Decide</h3><p>NEX calcola un piano d’intervento coordinato per nutrizione (NEX-F), irrigazione (NEX-I) e clima (NEX-C).</p></div>
+    <div class="k rv"><span class="n">04</span><h3>Agisce</h3><p>I moduli comandano pompe dosatrici, elettrovalvole, ventilazione e nebulizzazione; una nuova misura verifica il risultato.</p></div>
+  </div>
+  <p class="ex-note rv">La scena 3D è un rendering illustrativo: drone, unità su binario e ambienti sono stilizzati e i valori mostrati sono di esempio.</p>
+  <div class="cta rv"><a class="btn p" href="/prodotti/">Scopri NEX →</a><a class="btn o" href="/gioco/">Prova la simulazione</a><a class="btn o" href="/contatti/">Contattaci</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 Neura GrowTech · Progetto imprenditoriale in fase di costituzione, nato dalla ricerca del DISTAL, Università di Bologna</span>
+  <nav aria-label="Piè di pagina"><a href="/prodotti/">Prodotti</a><a href="/ricerca/">Ricerca</a><a href="/azienda/">Azienda</a><a href="/contatti/">Contatti</a><a class="li" href="https://www.linkedin.com/company/neura-growtech/" target="_blank" rel="noopener" aria-label="Neura GrowTech su LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg></a></nav>
+</div></footer>
+<script data-cfasync="false" src="/js/ngt.js?v=11"></script>
+<script type="module" src="/js/esplora.js?v=11"></script>
+</body>
+</html>
