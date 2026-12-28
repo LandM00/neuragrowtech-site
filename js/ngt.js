@@ -123,16 +123,65 @@
       render(s, m);
     }
     tabs.forEach(function (b) { b.addEventListener('click', function () { picked = Date.now(); show(cur.s < 0 ? 0 : cur.s, b.dataset.m); }); });
-    var bar = cy.querySelector('.cy-steps');
-    function cyFrame() {
-      var r = cy.getBoundingClientRect(), total = r.height - window.innerHeight;
-      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-      if (bar) bar.style.setProperty('--cp', p.toFixed(3));
-      show(Math.min(3, Math.floor(p * 4)), cur.m);
+    // avanzamento automatico da sinistra a destra: un passo ogni 7 s quando la sezione è visibile,
+    // pausa con mouse sopra o tocco, frecce e trattini per il controllo manuale
+    var bar = cy.querySelector('.cy-steps'), dots = cy.querySelectorAll('.cy-dots button');
+    var STEP = 7000, cyLast = 0, cyT0 = 0, cyHold = false, cyUntil = 0, cyVis = false, cyRaf = 0;
+    function cyMark(s) {
+      dots.forEach(function (d, i) { d.setAttribute('aria-current', i === s ? 'step' : 'false'); });
+      steps.forEach(function (li, i) { li.setAttribute('aria-current', i === s ? 'step' : 'false'); });
     }
-    window.addEventListener('scroll', function () { requestAnimationFrame(cyFrame); }, { passive: true });
-    window.addEventListener('resize', cyFrame);
-    cyFrame();
+    function cyGo(s, manual) {
+      s = (s + 4) % 4; show(s, cur.m); cyMark(s); cyT0 = performance.now();
+      if (manual) cyUntil = performance.now() + 8000;
+      if (bar) bar.style.setProperty('--cp', ((s + (reduce ? 1 : 0)) / 4).toFixed(3));
+    }
+    function cyTick(now) {
+      cyRaf = 0; if (!cyVis || document.hidden || reduce) { cyLast = 0; return; }
+      var dt = cyLast ? now - cyLast : 0; cyLast = now;
+      var paused = cyHold || now < cyUntil;
+      if (paused) cyT0 += dt;   // in pausa il tempo del passo resta fermo
+      var k = Math.min(1, (now - cyT0) / STEP);
+      if (!paused && k >= 1) { cyGo(cur.s + 1); k = 0; }
+      if (bar) bar.style.setProperty('--cp', ((cur.s + k) / 4).toFixed(3));
+      cyRaf = requestAnimationFrame(cyTick);
+    }
+    function cyRun() { if (!cyRaf && cyVis && !reduce) cyRaf = requestAnimationFrame(cyTick); }
+    steps.forEach(function (li, i) {
+      li.tabIndex = 0; li.setAttribute('role', 'button');
+      li.addEventListener('click', function () { cyGo(i, true); });
+      li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cyGo(i, true); } });
+    });
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { cyGo(i, true); }); });
+    var prev = cy.querySelector('.cy-prev'), next = cy.querySelector('.cy-next');
+    if (prev) prev.addEventListener('click', function () { cyGo(cur.s - 1, true); });
+    if (next) next.addEventListener('click', function () { cyGo(cur.s + 1, true); });
+    var area = cy.querySelector('.cy-r');
+    if (window.matchMedia('(hover: hover)').matches) {
+      area.addEventListener('mouseenter', function () { cyHold = true; });
+      area.addEventListener('mouseleave', function () { cyHold = false; cyUntil = performance.now() + 1500; });
+    }
+    // scorrimento col dito (o trascinamento) a sinistra/destra sul riquadro
+    var sx = null, sy = 0;
+    scene.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; cyUntil = performance.now() + 8000; });
+    scene.addEventListener('pointerup', function (e) {
+      if (sx === null) return; var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) cyGo(cur.s + (dx < 0 ? 1 : -1), true);
+    });
+    scene.addEventListener('pointercancel', function () { sx = null; });
+    scene.style.touchAction = 'pan-y';
+    cy.addEventListener('keydown', function (e) {
+      if (e.target.closest('.sc-tabs')) return;
+      if (e.key === 'ArrowRight') cyGo(cur.s + 1, true); else if (e.key === 'ArrowLeft') cyGo(cur.s - 1, true);
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      var v = es[0].isIntersecting;
+      if (v && !cyVis) cyGo(0);   // ogni volta che si torna alla sezione riparte da Osserva
+      cyVis = v; cyRun();
+    }, { threshold: .35 }).observe(cy);
+    else { cyVis = true; cyRun(); }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) cyRun(); });
+    cyGo(0);
     // le tre variabili si alternano da sole mentre la sezione è sullo schermo
     var inView = false;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }).observe(cy.querySelector('.sc'));
