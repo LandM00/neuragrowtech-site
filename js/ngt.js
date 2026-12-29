@@ -42,13 +42,13 @@
       ss.set('ngt-splash', '1');
       var close = function () { sp.classList.add('out'); setTimeout(function () { sp.remove(); }, 650); };
       sp.addEventListener('click', close);
-      setTimeout(close, 1700);
+      setTimeout(close, 2900);
     }
   }
 
   // apertura: scansione di NEX, pannello LIVE e telemetria
   var heroEl = document.querySelector('.hero'), live = document.querySelector('.live');
-  var delay = sp && sp.parentNode ? 1900 : 400;
+  var delay = sp && sp.parentNode ? 3100 : 400;
   if (heroEl) setTimeout(function () { heroEl.classList.add('scanning'); }, reduce ? 0 : delay);
   if (live) setTimeout(function () { live.classList.add('on'); }, reduce ? 0 : delay + 1200);
   var tin = document.querySelector('.tele-in');
