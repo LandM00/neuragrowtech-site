@@ -22,7 +22,7 @@
 <link rel="icon" href="/img/logo/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
 <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/ngt.css?v=16">
+<link rel="stylesheet" href="/css/ngt.css?v=18">
 </head>
 <body class="photo">
 <a class="skip" href="#main">Vai al contenuto</a>
@@ -39,8 +39,14 @@
 <nav class="mnav" id="mnav" aria-label="Menu"><a href="/prodotti/">Prodotti</a><a href="/ricerca/">Ricerca</a><a href="/azienda/">Azienda</a><a href="/supporto/">Supporto</a><a href="/contatti/">Contatti</a><div class="lang2"><a href="/" lang="it">IT</a><a href="/en/" lang="en">EN</a><a href="/es/" lang="es">ES</a></div></nav>
 <main id="main">
 <section class="hero on-dark">
-  <div class="bg" role="img" aria-label="Immagini reali dei siti pilota: basilico fuori suolo in serra e in vertical farm sotto LED">
-    <video class="bgv" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="bg" role="img" aria-label="Pilota in serra commerciale: file di basilico fuori suolo con la telecamera di NEX">
+    <svg class="scan" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="det d0"><rect x="942" y="312" width="113" height="80" rx="3" stroke-dasharray="6 5"/><rect class="lb" x="942" y="290" width="104" height="18" rx="2"/><text x="947" y="303">NEX · visione</text></g>
+      <g class="det d1"><rect x="913" y="908" width="60" height="54" rx="3"/><rect class="lb" x="913" y="886" width="112" height="18" rx="2"/><text x="918" y="899">basilico · 0,91</text></g>
+      <g class="det d2"><rect x="995" y="770" width="53" height="49" rx="3"/><rect class="lb" x="995" y="748" width="112" height="18" rx="2"/><text x="1000" y="761">basilico · 0,94</text></g>
+      <g class="det d3"><rect x="1088" y="847" width="39" height="39" rx="3"/><rect class="lb" x="1088" y="825" width="132" height="18" rx="2"/><text x="1093" y="838">stadio · trapianto</text></g>
+      <g class="det d4"><rect x="1070" y="670" width="45" height="41" rx="3"/><rect class="lb" x="1070" y="648" width="112" height="18" rx="2"/><text x="1075" y="661">basilico · 0,89</text></g>
+    </svg>
   </div><div class="tint"></div>
   <div class="beam" aria-hidden="true"><i></i></div>
   <div class="live" aria-label="Esempio di dati letti da NEX"><div class="t"><span><i></i>NEX · LIVE</span></div><div><span>Stadio</span><span>trapianto</span></div><div><span>EC</span><span data-tv="ec">1,82 mS/cm</span></div><div><span>VPD</span><span data-tv="vpd">1,05 kPa</span></div><div class="x"><span>Ultima azione</span><span class="act" data-tv="act">NEX-F · dosaggio 14 mL</span></div><small>valori di esempio · riconoscimenti simulati</small></div>
@@ -48,7 +54,7 @@
     <span class="eyebrow">Spin-off · Università di Bologna</span>
     <h1>Coltiva l’innovazione <span class="gt">sostenibile.</span></h1>
     <p><b class="nx">NEX</b> osserva le colture con la visione artificiale e regola in autonomia nutrizione, irrigazione e microclima. Si installa su serre e vertical farm già esistenti.</p>
-    <div class="cta"><a class="btn p" href="/prodotti/">Scopri come funziona NEX →</a><a class="btn t" href="#video" data-vplay><span class="pl" aria-hidden="true">▶</span>Guarda NEX in azione</a></div>
+    <div class="cta"><a class="btn p" href="/prodotti/">Scopri come funziona NEX →</a><a class="btn t" href="/esplora/"><span class="pl" aria-hidden="true">▶</span>Entra nella serra virtuale</a></div>
   </div></div>
   <div class="tele" aria-label="Telemetria di esempio"><div class="tele-in">
     <span class="tl0"><i></i>TELEMETRIA</span>
@@ -80,14 +86,17 @@
   </div></div>
 </section>
 
-<section class="sec vd" id="video"><div class="wrap">
-  <div class="vd-h"><span class="eyebrow rv">NEX in azione</span><h2 class="rv">Un minuto per capire NEX.</h2>
-  <p class="lead rv">Dalla telecamera che osserva la pianta al modulo che interviene: il ciclo completo, in una serra e in una vertical farm.</p></div>
-  <div class="vd-f rv">
-    <video class="vd-v" src="/video/nex-in-azione.mp4" poster="/img/esplora/video-poster.jpg" preload="none" playsinline muted controls aria-label="Animazione illustrativa: NEX in una serra e in una vertical farm"></video>
-    <button class="vd-o" type="button" aria-label="Guarda il video (57 secondi)"><span class="vd-play" aria-hidden="true">▶</span><span class="vd-dur">0:57</span></button>
-  </div>
-  <div class="vd-alt rv"><p>Animazione illustrativa dalla serra virtuale, senza audio. Vuoi muoverti tu tra le file?</p><a class="btn o" href="/esplora/">Entra nella serra virtuale →</a></div>
+<section class="sec t0 et-sec"><div class="wrap">
+  <a class="et rv" href="/esplora/">
+    <span class="et-img" aria-hidden="true"></span>
+    <span class="et-tx">
+      <span class="eyebrow">Serra virtuale</span>
+      <span class="et-h">Entra nella serra.</span>
+      <span class="et-p">Segui il drone in serra o le unità su binario in vertical farm e guarda NEX osservare, comprendere, decidere e agire.</span>
+      <span class="btn p">Entra nella serra virtuale →</span>
+    </span>
+    <span class="et-tag">Rendering illustrativo</span>
+  </a>
 </div></section>
 
 <section class="sec t0"><div class="wrap duo">
@@ -167,7 +176,7 @@
   <span>© 2026 Neura GrowTech · Progetto imprenditoriale in fase di costituzione, nato dalla ricerca del DISTAL, Università di Bologna</span>
   <nav aria-label="Piè di pagina"><a href="/prodotti/">Prodotti</a><a href="/ricerca/">Ricerca</a><a href="/azienda/">Azienda</a><a href="/supporto/">Supporto</a><a href="/contatti/">Contatti</a><a class="li" href="https://www.linkedin.com/company/neura-growtech/" target="_blank" rel="noopener" aria-label="Neura GrowTech su LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg></a></nav>
 </div></footer>
-<script data-cfasync="false" src="/js/ngt.js?v=16"></script>
-<script type="module" src="/js/globe.js?v=16"></script>
+<script data-cfasync="false" src="/js/ngt.js?v=18"></script>
+<script type="module" src="/js/globe.js?v=18"></script>
 </body>
 </html>

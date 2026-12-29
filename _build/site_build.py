@@ -12,7 +12,7 @@ import os
 import re
 
 BASE = "https://neuragrowtech.com"
-VER = "16"
+VER = "18"
 
 PAGES = [  # (file sorgente, percorso pubblico, voce di menu)
     ("home", "/", None),
