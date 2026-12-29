@@ -672,3 +672,10 @@ html:not(.js) .ex-bar>div,html:not(.js) .ex-panel,html:not(.js) .ex-steps,html:n
 [data-theme="light"] .circuits .n{stroke:rgba(90,70,220,.4)}
 main,body>section:not(.hero),.trust,body>footer{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.circuits .h{animation:none;opacity:0}}
+
+/* apertura: sempre intera nello schermo (osservazione 17) */
+.hero{height:100vh;height:100svh;min-height:520px;max-height:none;align-items:center;padding-top:96px;padding-bottom:40px}
+.hero h1{font-size:clamp(2.2rem,min(6.2vw,8.2vh),4.6rem)}
+.hero .c p{margin-bottom:0}
+.hero .hs{margin-top:clamp(1.2rem,3.2vh,2.2rem)}
+@media (max-width:900px){.hero{align-items:flex-end;padding-top:90px;padding-bottom:32px;min-height:540px}.hero h1{font-size:clamp(2rem,min(10vw,6.2vh),3rem)}}
