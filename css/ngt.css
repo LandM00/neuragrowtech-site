@@ -641,3 +641,8 @@ html:not(.js) .ex-bar>div,html:not(.js) .ex-panel,html:not(.js) .ex-steps,html:n
   .hero .bg{background-image:url(/img/hero/poster-tel.jpg)}
   .hero .tint{background:linear-gradient(180deg,rgba(5,6,20,.15) 0%,rgba(5,6,20,.62) 36%,rgba(5,6,20,.88) 100%)}
 }
+
+/* l'apertura parte sempre sotto il menu (il testo non finisce sotto il logo su schermi bassi) */
+.hero{padding-top:120px}
+.hero .c{padding-top:0}
+@media (max-width:900px){.hero{padding-top:104px}}
