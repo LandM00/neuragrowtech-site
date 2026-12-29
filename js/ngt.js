@@ -258,24 +258,24 @@ function build(){if(svg){svg.remove();svg=null;}
   for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++)occ[y*cols+x]=1;});
  var used=new Uint8Array(cols*rows),R=rng(7349),paths=[];
  var free=function(x,y){return x>=0&&y>=0&&x<cols&&y<rows&&!occ[y*cols+x]&&!used[y*cols+x];};
- var D=[[1,0],[0,1],[-1,0],[0,-1]],fc=0;for(var q=0;q<occ.length;q++)if(!occ[q])fc++;var target=Math.round(fc/70);
+ var D=[[1,0],[0,1],[-1,0],[0,-1]],fc=0;for(var q=0;q<occ.length;q++)if(!occ[q])fc++;var target=Math.round(fc/170);
  for(var t=0;t<target*40&&paths.length<target;t++){var x=Math.floor(R()*cols),y=Math.floor(R()*rows);if(!free(x,y))continue;
   var ok=true;for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++)if(!free(x+dx,y+dy)&&!(mob&&dy!==0))ok=false;if(!ok)continue;
-  var d=Math.floor(R()*4),pts=[[x,y]],seg=0,len=8+Math.floor(R()*26),cells=[[x,y]];
+  var d=Math.floor(R()*4),pts=[[x,y]],seg=0,turns=0,len=10+Math.floor(R()*24),cells=[[x,y]];
   for(var s2=0;s2<len;s2++){var nx=x+D[d][0],ny=y+D[d][1];
-   if(seg>=3&&R()<.16){var nd=(d+(R()<.5?1:3))%4;if(free(x+D[nd][0],y+D[nd][1])){pts.push([x,y]);d=nd;seg=0;nx=x+D[d][0];ny=y+D[d][1];}}
+   if(turns<1&&seg>=8&&R()<.08){var nd=(d+(R()<.5?1:3))%4;if(free(x+D[nd][0],y+D[nd][1])){pts.push([x,y]);d=nd;seg=0;turns++;nx=x+D[d][0];ny=y+D[d][1];}}
    if(!free(nx,ny)){var a=(d+1)%4,b=(d+3)%4,c=R()<.5?a:b,c2=c===a?b:a;
-    if(seg>=2&&free(x+D[c][0],y+D[c][1])){pts.push([x,y]);d=c;seg=0;}else if(seg>=2&&free(x+D[c2][0],y+D[c2][1])){pts.push([x,y]);d=c2;seg=0;}else break;
+    if(turns<2&&seg>=4&&free(x+D[c][0],y+D[c][1])){pts.push([x,y]);d=c;seg=0;turns++;}else if(turns<2&&seg>=4&&free(x+D[c2][0],y+D[c2][1])){pts.push([x,y]);d=c2;seg=0;turns++;}else break;
     nx=x+D[d][0];ny=y+D[d][1];}
    x=nx;y=ny;seg++;cells.push([x,y]);used[y*cols+x]=1;}
-  if(cells.length<7)continue;pts.push([x,y]);
+  if(cells.length<9)continue;pts.push([x,y]);
   cells.forEach(function(c){for(var j=-1;j<=1;j++)for(var i=-1;i<=1;i++){var X=c[0]+i,Y=c[1]+j;if(X>=0&&Y>=0&&X<cols&&Y<rows)used[Y*cols+X]=1;}});
   paths.push(pts);}
  svg=document.createElementNS(NS,'svg');svg.setAttribute('class','circuits');svg.setAttribute('aria-hidden','true');
  svg.setAttribute('width',W);svg.setAttribute('height',H);svg.style.top=top+'px';
  var h='<defs><linearGradient id="cgx" x1="0" x2="1"><stop offset="0" stop-color="#B266FF"/><stop offset="1" stop-color="#5CC8FF"/></linearGradient></defs>';
  paths.forEach(function(p,i){var dd=p.map(function(q,k){return(k?'L':'M')+(q[0]*G+G/2)+' '+(q[1]*G+G/2);}).join(' ');
-  h+='<path class="b" d="'+dd+'"/>';if(i%3===0)h+='<path class="h" pathLength="1000" style="animation-delay:-'+(i*1.3%8).toFixed(1)+'s" d="'+dd+'"/>';
+  h+='<path class="b" d="'+dd+'"/>';if(i%4===0)h+='<path class="h" pathLength="1000" style="animation-delay:-'+(i*1.3%8).toFixed(1)+'s" d="'+dd+'"/>';
   var a=p[0],z=p[p.length-1];h+='<circle class="n" r="3.5" cx="'+(a[0]*G+G/2)+'" cy="'+(a[1]*G+G/2)+'"/><circle class="n" r="3.5" cx="'+(z[0]*G+G/2)+'" cy="'+(z[1]*G+G/2)+'"/>';});
  svg.innerHTML=h;document.body.appendChild(svg);}
 function later(ms){clearTimeout(timer);timer=setTimeout(build,ms);}
