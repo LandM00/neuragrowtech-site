@@ -33,12 +33,13 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
   frame();
 
-  // splash con il logo: solo alla prima visita della home, saltabile
+  // splash con il logo: una volta per visita (sessione del browser), saltabile
   var sp = document.getElementById('splash');
+  var ss = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
   if (sp) {
-    if (reduce || read('ngt-splash')) sp.remove();
+    if (reduce || ss.get('ngt-splash')) sp.remove();
     else {
-      store('ngt-splash', '1');
+      ss.set('ngt-splash', '1');
       var close = function () { sp.classList.add('out'); setTimeout(function () { sp.remove(); }, 650); };
       sp.addEventListener('click', close);
       setTimeout(close, 1700);
