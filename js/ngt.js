@@ -223,3 +223,10 @@
     els.forEach(function (el) { el.classList.add('in'); if (el.dataset.to) el.textContent = (el.dataset.pre || '') + el.dataset.to + (el.dataset.suf || '%'); });
   }
 })();
+
+/* video della home: copertina con pulsante, avvio dal pulsante dell'apertura */
+(function(){var f=document.querySelector('.vd-f');if(!f)return;var v=f.querySelector('video'),o=f.querySelector('.vd-o');
+function play(){f.classList.add('on');try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
+o.addEventListener('click',play);
+var h=document.querySelector('[data-vplay]');if(h)h.addEventListener('click',function(e){e.preventDefault();document.getElementById('video').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});play();});
+v.addEventListener('ended',function(){f.classList.remove('on');v.currentTime=0;});})();
