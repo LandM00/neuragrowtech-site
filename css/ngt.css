@@ -700,7 +700,7 @@ main,body>section:not(.hero),.trust,body>footer{position:relative;z-index:1}
 @media (max-width:900px){.crumbs ol{margin-bottom:1.1rem;font-size:.82rem}.crumbs-ex{top:78px;left:16px;right:16px}.crumbs-ex~.ex .ex-bar{top:108px}}
 
 /* menu: le voci restano visibili anche a finestra ridotta (osservazione 12); hamburger solo sotto 720 px */
-@media (max-width:900px) and (min-width:721px){
+@media (max-width:900px) and (min-width:600px){
   .nav ul{display:grid;grid-auto-columns:auto;column-gap:1.1rem;padding:.6rem 1rem;font-size:.92rem}
   .nav .lang{display:inline}
   .mb,.mnav{display:none!important}
@@ -712,3 +712,16 @@ main,body>section:not(.hero),.trust,body>footer{position:relative;z-index:1}
 @media (min-width:1800px){.wrap{max-width:min(1640px,86vw)}}
 @media (max-width:900px){.wrap{max-width:none;padding:0 18px}}
 @media (max-aspect-ratio:3/2) and (min-width:721px){.hero .bgv{object-position:78% center}}
+/* percorso subito sotto logo e menu, staccato dal titolo */
+.ph1 .crumbs{position:absolute;top:-72px;left:clamp(18px,2.4vw,40px)}
+.ph1 .crumbs ol{margin:0}
+@media (max-width:900px){.ph1 .crumbs{top:-30px;left:18px}}
+.crumbs-ex{top:90px}
+
+@media (max-width:720px) and (min-width:600px){.nav .lang{display:none}.nav ul{column-gap:.8rem;padding:.55rem .8rem;font-size:.84rem}.nav .logo{height:34px}}
+@media (max-width:900px){.ph1{padding-top:150px}.ph1 .crumbs{top:-50px}}
+.crumbs-ex .crumbs{max-width:min(1480px,88vw);margin:0 auto;padding:0 clamp(18px,2.4vw,40px)}
+@media (min-width:1800px){.crumbs-ex .crumbs{max-width:min(1640px,86vw)}}
+.crumbs-ex{left:0;right:0}
+.crumbs-ex~.ex .ex-bar{top:136px}
+@media (max-width:900px){.crumbs-ex .crumbs{max-width:none;padding:0 18px}.crumbs-ex~.ex .ex-bar{top:118px}}
