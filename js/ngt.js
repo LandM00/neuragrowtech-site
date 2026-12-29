@@ -231,3 +231,12 @@ function play(){f.classList.add('on');try{var pr=v.play();if(pr&&pr.catch)pr.cat
 o.addEventListener('click',play);
 var h=document.querySelector('[data-vplay]');if(h)h.addEventListener('click',function(e){e.preventDefault();document.getElementById('video').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});play();});
 v.addEventListener('ended',function(){f.classList.remove('on');v.currentTime=0;});})();
+/* apertura: video di sfondo, versione verticale sui telefoni; solo immagine se movimento ridotto o risparmio dati */
+(function(){var v=document.querySelector('.hero .bgv');if(!v)return;
+var c=navigator.connection||{};if(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData)return;
+var tel=matchMedia('(orientation: portrait) and (max-width: 900px)').matches;
+v.poster=tel?'/img/hero/poster-tel.jpg':'/img/hero/poster-pc.jpg';v.src=tel?'/video/hero-tel.mp4':'/video/hero-pc.mp4';v.preload='auto';
+v.addEventListener('playing',function(){v.classList.add('on');});
+function go(){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){es[0].isIntersecting&&!document.hidden?go():v.pause();},{threshold:.05}).observe(v);else go();
+document.addEventListener('visibilitychange',function(){document.hidden?v.pause():go();});})();
