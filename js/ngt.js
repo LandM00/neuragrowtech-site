@@ -272,7 +272,7 @@ function build(){if(svg){svg.remove();svg=null;}
   cells.forEach(function(c){for(var j=-1;j<=1;j++)for(var i=-1;i<=1;i++){var X=c[0]+i,Y=c[1]+j;if(X>=0&&Y>=0&&X<cols&&Y<rows)used[Y*cols+X]=1;}});
   paths.push(pts);}
  svg=document.createElementNS(NS,'svg');svg.setAttribute('class','circuits');svg.setAttribute('aria-hidden','true');
- svg.setAttribute('width',W);svg.setAttribute('height',H);svg.style.top=top+'px';
+ svg.setAttribute('width','100%');svg.setAttribute('height',H);svg.style.top=top+'px';svg.style.overflow='hidden';
  var h='<defs><linearGradient id="cgx" x1="0" x2="1"><stop offset="0" stop-color="#B266FF"/><stop offset="1" stop-color="#5CC8FF"/></linearGradient></defs>';
  paths.forEach(function(p,i){var P=p.map(function(q){return[q[0]*G+G/2,q[1]*G+G/2];}),RAD=28,dd='M'+P[0][0]+' '+P[0][1];
   for(var k=1;k<P.length;k++){var a=P[k-1],b=P[k];if(k<P.length-1){var c=P[k+1];var l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]),rr=Math.min(RAD,l1/2,l2/2);

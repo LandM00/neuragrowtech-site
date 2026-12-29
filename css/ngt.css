@@ -737,3 +737,6 @@ main,body>section:not(.hero),.trust,body>footer{position:relative;z-index:1}
 @media (orientation:portrait) and (max-width:900px){
   .hero .tint{background:linear-gradient(180deg,rgba(4,5,16,.1) 0%,rgba(4,5,16,.55) 30%,rgba(4,5,16,.9) 58%,rgba(4,5,16,.95) 100%)}
 }
+/* nessuno scorrimento orizzontale: la pagina è sempre larga quanto la finestra */
+html,body{overflow-x:clip;max-width:100%}
+.circuits{right:0;width:100%}
