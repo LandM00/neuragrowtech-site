@@ -646,3 +646,17 @@ html:not(.js) .ex-bar>div,html:not(.js) .ex-panel,html:not(.js) .ex-steps,html:n
 .hero{padding-top:120px}
 .hero .c{padding-top:0}
 @media (max-width:900px){.hero{padding-top:104px}}
+
+/* ritmo verticale unico tra le sezioni */
+:root{--gap:96px}
+@media (max-width:900px){:root{--gap:64px}}
+.sec{padding:var(--gap) 0}
+.sec.t0,.sec+.sec{padding-top:0}
+.sec>.wrap>:first-child,.sec>.wrap>.duo>:first-child{margin-top:0}
+.sec>.wrap>:last-child{margin-bottom:0}
+.sec+.end{padding-top:0}
+.end{padding-bottom:calc(var(--gap) + 14px)}
+.trust+.end{padding-top:var(--gap)}
+.duo{gap:32px}
+@media (max-width:900px){.duo{gap:24px}}
+.sec>.wrap>.eyebrow:first-child{display:block;line-height:1.1;margin-bottom:.45rem}
