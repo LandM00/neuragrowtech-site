@@ -684,3 +684,5 @@ main,body>section:not(.hero),.trust,body>footer{position:relative;z-index:1}
 @media (max-width:900px){:root{--gap2:76px}}
 .hero~.sec{padding-bottom:var(--gap2)}
 .hero~.sec.et-sec{padding-top:var(--gap)}
+/* home: anche tra le due schede Prodotti e Ricerca lo stesso spazio delle sezioni */
+.hero~.sec .duo{gap:var(--gap2)}
