@@ -698,3 +698,17 @@ main,body>section:not(.hero),.trust,body>footer{position:relative;z-index:1}
 .crumbs-ex .crumbs ol{margin:0;color:rgba(220,224,245,.75)}.crumbs-ex .crumbs a{color:#EEF0FF}
 .crumbs-ex~.ex .ex-bar{top:122px}
 @media (max-width:900px){.crumbs ol{margin-bottom:1.1rem;font-size:.82rem}.crumbs-ex{top:78px;left:16px;right:16px}.crumbs-ex~.ex .ex-bar{top:108px}}
+
+/* menu: le voci restano visibili anche a finestra ridotta (osservazione 12); hamburger solo sotto 720 px */
+@media (max-width:900px) and (min-width:721px){
+  .nav ul{display:grid;grid-auto-columns:auto;column-gap:1.1rem;padding:.6rem 1rem;font-size:.92rem}
+  .nav .lang{display:inline}
+  .mb,.mnav{display:none!important}
+  .nav .logo{height:40px}
+  .nav .r{gap:.55rem}
+}
+/* larghezza della pagina: si allarga con lo schermo, con margini proporzionati */
+.wrap{max-width:min(1480px,88vw);padding:0 clamp(18px,2.4vw,40px)}
+@media (min-width:1800px){.wrap{max-width:min(1640px,86vw)}}
+@media (max-width:900px){.wrap{max-width:none;padding:0 18px}}
+@media (max-aspect-ratio:3/2) and (min-width:721px){.hero .bgv{object-position:78% center}}
