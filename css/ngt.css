@@ -660,3 +660,5 @@ html:not(.js) .ex-bar>div,html:not(.js) .ex-panel,html:not(.js) .ex-steps,html:n
 .duo{gap:32px}
 @media (max-width:900px){.duo{gap:24px}}
 .sec>.wrap>.eyebrow:first-child{display:block;line-height:1.1;margin-bottom:.45rem}
+/* striscia dei dati chiave in fondo alla pagina, sopra il piè di pagina */
+.end+.trust{border-bottom:0}
