@@ -226,7 +226,7 @@
 })();
 /* apertura: video Osserva · Elabora · Agisce, versione verticale sui telefoni, barra dei passi sincronizzata */
 (function(){var v=document.querySelector('.hero .bgv');if(!v)return;
-var items=[].slice.call(document.querySelectorAll('.hs li')),SEG=4;
+var items=[].slice.call(document.querySelectorAll('.hs li')),SEG=6;
 function mark(tm){var s=Math.min(2,Math.floor(tm/SEG)),k=(tm-s*SEG)/SEG;items.forEach(function(li,i){li.classList.toggle('on',i===s);li.querySelector('i').style.setProperty('--k',i<s?1:(i===s?k.toFixed(3):0));});}
 function go(){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
 items.forEach(function(li,i){li.querySelector('button').addEventListener('click',function(){if(v.readyState>0){v.currentTime=i*SEG+.05;go();}mark(i*SEG);});});
