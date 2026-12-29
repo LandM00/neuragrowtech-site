@@ -679,3 +679,8 @@ main,body>section:not(.hero),.trust,body>footer{position:relative;z-index:1}
 .hero .c p{margin-bottom:0}
 .hero .hs{margin-top:clamp(1.2rem,3.2vh,2.2rem)}
 @media (max-width:900px){.hero{align-items:flex-end;padding-top:90px;padding-bottom:32px;min-height:540px}.hero h1{font-size:clamp(2rem,min(10vw,6.2vh),3rem)}}
+/* home: tra video e serra virtuale resta --gap, tra le altre sezioni poco meno */
+:root{--gap2:106px}
+@media (max-width:900px){:root{--gap2:76px}}
+.hero~.sec{padding-bottom:var(--gap2)}
+.hero~.sec.et-sec{padding-top:var(--gap)}
