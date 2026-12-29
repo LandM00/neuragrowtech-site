@@ -80,6 +80,21 @@ def meta(src, key, default=""):
     return m.group(1) if m else default
 
 
+def add_crumbs(html, path, label):
+    """percorso di navigazione (Home > pagina) con dati strutturati per i motori di ricerca"""
+    import json
+    ld = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+        {"@type": "ListItem", "position": 2, "name": label, "item": BASE + path}]}, ensure_ascii=False)
+    nav = ('<nav class="crumbs" aria-label="Percorso"><ol><li><a href="/">Home</a></li>'
+           '<li aria-current="page">%s</li></ol></nav>' % label)
+    if '<header class="ph1"><div class="wrap">' in html:
+        html = html.replace('<header class="ph1"><div class="wrap">', '<header class="ph1"><div class="wrap">' + nav, 1)
+    else:
+        html = html.replace('<section class="ex"', '<div class="crumbs-ex">' + nav + '</div>\n<section class="ex"', 1)
+    return html.replace("</head>", '<script type="application/ld+json">%s</script>\n</head>' % ld, 1)
+
+
 def build(root):
     out = []
     for name, path, label in PAGES:
@@ -97,6 +112,8 @@ def build(root):
         html = HEAD.format(title=title, desc=meta(src, "description"), url=BASE + path, alts=alts, base=BASE, ver=VER,
                            bodycls="photo" if meta(src, "photo") else "", splash=SPLASH if meta(src, "splash") else "",
                            menu=menu, mmenu=mmenu, path=path) + body.strip() + "\n" + FOOT.format(ver=VER, extra=('\n<script type="module" src="%s?v=%s"></script>' % (meta(src, "script"), VER)) if meta(src, "script") else "")
+        if path != "/":
+            html = add_crumbs(html, path, label or "Serra virtuale")
         dest = os.path.join(root, path.strip("/"), "index.html")
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         open(dest, "w", encoding="utf-8").write(html)
