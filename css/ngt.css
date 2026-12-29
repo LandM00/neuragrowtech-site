@@ -725,3 +725,15 @@ main,body>section:not(.hero),.trust,body>footer{position:relative;z-index:1}
 .crumbs-ex{left:0;right:0}
 .crumbs-ex~.ex .ex-bar{top:136px}
 @media (max-width:900px){.crumbs-ex .crumbs{max-width:none;padding:0 18px}.crumbs-ex~.ex .ex-bar{top:118px}}
+
+/* leggibilità del testo sopra il video: velatura sfumata a sinistra, alone morbido dietro il testo, ombra lieve sulle lettere */
+.hero .tint{background:
+  radial-gradient(60% 80% at 14% 55%,rgba(4,5,16,.7),rgba(4,5,16,0) 72%),
+  linear-gradient(90deg,rgba(4,5,16,.94) 0%,rgba(4,5,16,.82) 28%,rgba(4,5,16,.45) 48%,rgba(4,5,16,0) 66%),
+  linear-gradient(0deg,var(--bg) 0%,transparent 5%)}
+.hero .c h1,.hero .c p,.hero .eyebrow,.hero .hs button{text-shadow:0 1px 2px rgba(0,0,0,.35),0 2px 28px rgba(0,0,0,.45)}
+.hero .c h1 .gt{text-shadow:none;filter:drop-shadow(0 2px 18px rgba(0,0,0,.45))}
+.hero .c p{color:#E6E8F8}
+@media (orientation:portrait) and (max-width:900px){
+  .hero .tint{background:linear-gradient(180deg,rgba(4,5,16,.1) 0%,rgba(4,5,16,.55) 30%,rgba(4,5,16,.9) 58%,rgba(4,5,16,.95) 100%)}
+}
