@@ -71,7 +71,7 @@ p{text-wrap:pretty}
 
 /* apertura con foto (home) */
 .hero{position:relative;min-height:min(820px,100svh);overflow:hidden;display:flex;align-items:center;color:#EEF0FF;--ink:#EEF0FF;--soft:#D3D6EE}
-.hero .bg{position:absolute;inset:-4%;background:url(/img/pilota/wide-dark.jpg) center/cover;transform:scale(calc(1 + .06*var(--p,0)));will-change:transform}
+.hero .bg{position:absolute;inset:-4%;background:#05061A url(/img/hero/poster-pc.jpg) center/cover;transform:scale(calc(1 + .06*var(--p,0)));will-change:transform}
 .hero .tint{position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 35%,rgba(110,70,255,.35),transparent 70%),linear-gradient(90deg,rgba(7,8,26,.96) 0%,rgba(7,8,26,.72) 42%,rgba(7,8,26,.15) 78%),linear-gradient(0deg,var(--bg) 0%,transparent 28%)}
 .hero .c{position:relative;z-index:2;max-width:640px;padding-top:40px}
 .hero .eyebrow{color:#B9A4FF}
@@ -623,3 +623,21 @@ html:not(.js) .ex-bar>div,html:not(.js) .ex-panel,html:not(.js) .ex-steps,html:n
 
 /* home · apertura (osservazioni 5-6-7) */
 .hero .c p .nx{color:#fff;font-weight:700}
+
+/* apertura con video (Osserva · Elabora · Agisce) */
+.hero .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.hero .bgv.on{opacity:1}
+.hero .tint{background:linear-gradient(90deg,rgba(5,6,20,.86) 0%,rgba(5,6,20,.55) 36%,rgba(5,6,20,0) 60%),linear-gradient(0deg,var(--bg) 0%,transparent 20%)}
+.hs{list-style:none;display:flex;gap:1.4rem;margin:2.2rem 0 0;padding:0;max-width:520px}
+.hs li{flex:1}
+.hs button{all:unset;display:block;width:100%;cursor:pointer;font:500 .78rem/1 Mono,monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(230,232,255,.55)}
+.hs button b{display:block;font-weight:500;color:rgba(178,140,255,.7);margin-bottom:.45rem}
+.hs button i{display:block;height:2px;margin-top:.7rem;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+.hs button i:after{content:"";position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--k,0));background:linear-gradient(90deg,#8A4DFF,#5CC8FF)}
+.hs li.on button{color:#fff}.hs li.on button b{color:#B28CFF}
+.hs button:focus-visible{outline:2px solid #8A4DFF;outline-offset:4px;border-radius:2px}
+.hero .c p.hs-note{margin:.9rem 0 0;max-width:none;font:500 .66rem/1.3 Mono,monospace;letter-spacing:.06em;color:rgba(220,224,245,.5)}
+@media (orientation:portrait) and (max-width:900px){
+  .hero .bg{background-image:url(/img/hero/poster-tel.jpg)}
+  .hero .tint{background:linear-gradient(180deg,rgba(5,6,20,.15) 0%,rgba(5,6,20,.62) 36%,rgba(5,6,20,.88) 100%)}
+}
